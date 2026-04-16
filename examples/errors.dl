@@ -1,0 +1,36 @@
+// errors.dl - Error Handling in Dialect
+
+say "=== Error Handling ==="
+
+// Try/catch
+be careful when:
+    say "Trying to read a file..."
+    set content to read_file("nonexistent.txt")
+    say content
+if something fails as error:
+    say "Oops! Something went wrong: " + error
+done
+
+say ""
+say "File read handled safely! ✅"
+
+say ""
+
+// Safe division
+to safe_divide(a, b) do
+    be careful when:
+        if b == 0, then
+            throw "Cannot divide by zero!"
+        done
+        give back a / b
+    if something fails as err:
+        say "Error: " + err
+        give back nothing
+    done
+done
+
+say "10 / 3 = " + safe_divide(10, 3)
+say "10 / 0 = " + safe_divide(10, 0)
+
+say ""
+say "All done! 🎉"

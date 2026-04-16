@@ -1,0 +1,30 @@
+// fileio.dl - File Operations in Dialect
+
+say "=== File I/O ==="
+
+// Write a file
+write "Hello from Dialect! 🗣️\nThis is a test file.\n" to "test_output.txt"
+say "Wrote to test_output.txt ✅"
+
+// Read it back
+read from "test_output.txt" into content
+say "Content: " + content
+
+// Append to file
+append "Appended line! 🎉\n" to "test_output.txt"
+say "Appended to file ✅"
+
+// Read again
+set full_content to read_file("test_output.txt")
+say "Full content: " + full_content
+
+// Check if file exists
+say "File exists: " + file_exists("test_output.txt")
+
+// List files in current directory
+set files to list_files(".")
+say "Files in directory: " + files
+
+// Clean up
+delete_file("test_output.txt")
+say "Cleaned up! 🧹"

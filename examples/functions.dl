@@ -1,0 +1,45 @@
+// functions.dl - Functions in Dialect
+
+say "=== Functions ==="
+
+// Simple function
+to greet(name) do
+    say "Hello, " + name + "! 👋"
+done
+
+greet("John")
+greet("World")
+
+say ""
+
+// Function with return value
+to add(a, b) do
+    give back a + b
+done
+
+set result to add(10, 20)
+say "10 + 20 = " + result
+
+say ""
+
+// Function with default parameter
+to welcome(name, greeting) do
+    say greeting + ", " + name + "!"
+done
+
+welcome("Neo", "Hey")
+welcome("Agent Smith")
+
+say ""
+
+// Function that takes a list
+to sum_list(numbers) do
+    set total to 0
+    for each n in numbers
+        set total to total + n
+    done
+    give back total
+done
+
+set my_list to [1, 2, 3, 4, 5]
+say "Sum of " + my_list + " = " + sum_list(my_list)

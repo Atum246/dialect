@@ -1,0 +1,63 @@
+// collections.dl - Lists, Maps, and Data in Dialect
+
+say "=== Lists ==="
+set fruits to ["apple", "banana", "cherry", "mango", "grape"]
+say "Fruits: " + fruits
+say "Length: " + length(fruits)
+say "First: " + first(fruits)
+say "Last: " + last(fruits)
+
+say ""
+say "Adding kiwi..."
+add(fruits, "kiwi")
+say "Now: " + fruits
+
+say ""
+say "=== Loops over Lists ==="
+for each fruit in fruits
+    say "  🍎 " + fruit
+done
+
+say ""
+say "=== Numbers ==="
+set numbers to [5, 2, 8, 1, 9, 3, 7]
+say "Numbers: " + numbers
+say "Sorted: " + sort_list(numbers)
+say "Reversed: " + reverse_list(numbers)
+say "Sum: " + sum_list(numbers)
+
+say ""
+say "=== Range ==="
+set counting to range_list(1, 6)
+say "1 to 5: " + counting
+
+say ""
+say "=== Maps (Dictionaries) ==="
+set person to {"name": "John", "age": 25, "city": "New York"}
+say "Person: " + person
+say "Name: " + person["name"]
+say "Age: " + person["age"]
+say "Keys: " + keys(person)
+say "Values: " + values(person)
+
+set person["email"] to "john@example.com"
+say "Updated: " + person
+
+say ""
+say "=== Text Operations ==="
+set greeting to "Hello, World!"
+say "Original: " + greeting
+say "Upper: " + upper(greeting)
+say "Lower: " + lower(greeting)
+say "Length: " + length(greeting)
+say "Contains 'World': " + contains_text(greeting, "World")
+say "Split by ', ': " + split(greeting, ", ")
+
+say ""
+say "=== Math ==="
+say "PI: " + PI
+say "Absolute of -42: " + absolute(-42)
+say "Square root of 144: " + sqrt_number(144)
+say "Random 1-100: " + random_number(1, 100)
+say "Max of 10, 20: " + max_number(10, 20)
+say "Round 3.7: " + round_number(3.7)

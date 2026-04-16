@@ -1,0 +1,94 @@
+{
+  "name": "dialect-lang",
+  "displayName": "Dialect Language Support",
+  "description": "Syntax highlighting, snippets, and tooling for the Dialect programming language",
+  "version": "1.0.0",
+  "publisher": "dialect-lang",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "dialect",
+    "programming language",
+    "english",
+    "natural language"
+  ],
+  "activationEvents": [
+    "onLanguage:dialect"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "dialect",
+        "aliases": ["Dialect", "dialect", "dl"],
+        "extensions": [".dl"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "dark": "./icons/dialect-dark.svg",
+          "light": "./icons/dialect-light.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "dialect",
+        "scopeName": "source.dialect",
+        "path": "./syntaxes/dialect.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "dialect",
+        "path": "./snippets/dialect.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "dialect.run",
+        "title": "Dialect: Run File"
+      },
+      {
+        "command": "dialect.repl",
+        "title": "Dialect: Open REPL"
+      },
+      {
+        "command": "dialect.check",
+        "title": "Dialect: Check File"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "dialect.run",
+        "key": "ctrl+shift+d",
+        "mac": "cmd+shift+d",
+        "when": "editorTextFocus && editorLangId == dialect"
+      }
+    ],
+    "configuration": {
+      "title": "Dialect",
+      "properties": {
+        "dialect.executablePath": {
+          "type": "string",
+          "default": "dialect",
+          "description": "Path to the Dialect executable"
+        },
+        "dialect.formatOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format Dialect files on save"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.70.0"
+  }
+}

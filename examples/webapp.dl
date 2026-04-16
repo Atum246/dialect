@@ -1,0 +1,50 @@
+// webapp.dl - Web Application Example
+
+say "=== 🌐 Creating Web Application ==="
+
+// Create web app
+set app to web_app()
+say "Web app created ✅"
+
+// Define routes
+to handle_home(request) do
+    give back web_html_response("<h1>🗣️ Hello from Dialect!</h1><p>A programming language that reads like English.</p>")
+done
+
+to handle_api_hello(request) do
+    set name to request["query"]["name"]
+    if name == nothing, then
+        set name to "World"
+    done
+    give back web_json_response({"message": "Hello, " + name + "!", "language": "Dialect", "version": "1.0.0"})
+done
+
+to handle_api_users(request) do
+    set users to [{"id": 1, "name": "John"}, {"id": 2, "name": "Jane"}, {"id": 3, "name": "Bob"}]
+    give back web_json_response({"users": users, "count": length(users)})
+done
+
+to handle_api_create(request) do
+    set body to request["json"]
+    if body == nothing, then
+        give back web_json_response({"error": "No JSON body"}, 400)
+    done
+    give back web_json_response({"created": true, "data": body}, 201)
+done
+
+// Register routes
+web_get(app, "/", handle_home)
+web_get(app, "/api/hello", handle_api_hello)
+web_get(app, "/api/users", handle_api_users)
+web_post(app, "/api/create", handle_api_create)
+
+say "Routes registered ✅"
+say ""
+say "Server would start at http://localhost:8080"
+say "Routes:"
+say "  GET  /             → Hello page"
+say "  GET  /api/hello    → JSON greeting (try ?name=Dialect)"
+say "  GET  /api/users    → JSON user list"
+say "  POST /api/create   → Create resource (JSON body)"
+say ""
+say "Web framework test passed! ✅"

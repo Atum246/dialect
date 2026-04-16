@@ -1,0 +1,60 @@
+// oop.dl - Object-Oriented Programming in Dialect
+
+say "=== Classes & Objects ==="
+
+// Define a class
+a Animal is defined as:
+    has: name, sound
+
+    to init(name, sound) do
+        set this.name to name
+        set this.sound to sound
+    done
+
+    to speak() do
+        say this.name + " says " + this.sound + "! 🐾"
+    done
+
+    to describe() do
+        say this.name + " is an animal that says " + this.sound
+    done
+done
+
+// Create instances
+set rex to new Animal("Rex", "Woof")
+set whiskers to new Animal("Whiskers", "Meow")
+
+rex.speak()
+whiskers.speak()
+
+say ""
+
+// Inheritance
+a Dog inherits from Animal:
+    has: breed
+
+    to init(name, breed) do
+        set this.name to name
+        set this.sound to "Woof"
+        set this.breed to breed
+    done
+
+    to fetch() do
+        say this.name + " fetches the ball! 🎾"
+    done
+
+    to describe() do
+        say this.name + " is a " + this.breed + " dog 🐕"
+    done
+done
+
+set buddy to new Dog("Buddy", "Golden Retriever")
+buddy.speak()
+buddy.describe()
+buddy.fetch()
+
+say ""
+
+// Working with object properties
+say "Rex's name: " + rex.name
+say "Buddy's breed: " + buddy.breed

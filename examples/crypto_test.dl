@@ -1,0 +1,79 @@
+// crypto_test.dl - Crypto & Security Features
+
+say "=== 🔐 Crypto & Security ==="
+
+// Hashing
+say "MD5 of 'hello': " + crypto_md5("hello")
+say "SHA-256 of 'hello': " + crypto_sha256("hello")
+say "SHA-512 of 'hello': " + crypto_sha512("hello")
+
+// HMAC
+say "HMAC: " + crypto_hmac("my message", "secret key")
+
+// Base64
+set encoded to crypto_base64_encode("Hello Dialect!")
+say "Base64 encoded: " + encoded
+say "Base64 decoded: " + crypto_base64_decode(encoded)
+
+// UUID
+say "UUID: " + crypto_uuid()
+
+// Random
+say "Random string (16): " + crypto_random_string(16)
+say "Random bytes (16): " + crypto_random_bytes(16)
+
+say ""
+say "=== 📝 Regex ==="
+
+// Match
+say "Match digits: " + regex_match("\\d+", "hello 42 world")
+say "Match letters: " + regex_match("[a-z]+", "hello123")
+
+// Find
+say "Find number: " + regex_find("\\d+", "age is 25 years")
+
+// Find all
+set numbers to regex_find_all("\\d+", "a1 b22 c333")
+say "All numbers: " + numbers
+
+// Replace
+say "Replace: " + regex_replace("\\d+", "a1b2c3", "X")
+
+// Split
+say "Split: " + regex_split("[,;]", "a,b;c,d")
+
+// Groups
+set email_parts to regex_groups("(\\w+)@(\\w+)", "user@example")
+say "Email parts: " + email_parts
+
+say ""
+say "=== ✅ Validation ==="
+
+say "Email valid: " + validate_email("user@example.com")
+say "Email invalid: " + validate_email("not-an-email")
+say "URL valid: " + validate_url("https://example.com")
+say "Number valid: " + validate_number("42.5")
+say "IP valid: " + validate_ip("192.168.1.1")
+say "In range: " + validate_in_range(5, 1, 10)
+say "Required: " + validate_required("hello")
+say "Empty: " + validate_required("")
+
+say ""
+say "=== 🧰 Utilities ==="
+
+say "Slug: " + slug("Hello World! This is Great")
+say "Truncate: " + truncate("Hello World", 5)
+say "Pad: " + pad("42", 5, "0")
+say "Word count: " + word_count("Hello beautiful world")
+say "Reverse: " + reverse_text("Dialect")
+
+say ""
+say "=== 📅 Date/Time ==="
+
+set now to date_now()
+say "Now: " + now["iso"]
+say "Year: " + now["year"]
+say "Formatted: " + date_format(now["timestamp"], "%Y-%m-%d %H:%M:%S")
+
+say ""
+say "All crypto/security tests passed! ✅"

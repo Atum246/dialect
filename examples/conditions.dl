@@ -1,0 +1,33 @@
+// conditions.dl - Control Flow in Dialect
+
+say "=== If/Otherwise ==="
+set temperature to 35
+
+if temperature > 30, then
+    say "It's hot! 🥵"
+otherwise if temperature > 20
+    say "Nice weather! 😎"
+otherwise
+    say "It's cold! 🥶"
+done
+
+say ""
+say "=== While Loop ==="
+set count to 1
+while count <= 5
+    say "Count: " + count
+    set count to count + 1
+done
+
+say ""
+say "=== For Each Loop ==="
+set fruits to ["apple", "banana", "cherry", "mango"]
+for each fruit in fruits
+    say "I love " + fruit + "! 🍎"
+done
+
+say ""
+say "=== Repeat Loop ==="
+repeat 3 times
+    say "Dialect is awesome! ✨"
+done

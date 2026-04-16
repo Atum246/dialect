@@ -1,0 +1,72 @@
+// database_test.dl - SQLite Database Operations
+
+say "=== 🗄️ Database Operations ==="
+
+// Connect to database
+set db to db_connect("test_dialect.db")
+say "Connected to database ✅"
+
+// Create table
+db_execute(db, "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT, email TEXT, age INTEGER)")
+say "Created users table ✅"
+
+// Insert data
+set id1 to db_insert(db, "users", {"name": "John", "email": "john@example.com", "age": 25})
+say "Inserted user 1 (id: " + id1 + ") ✅"
+set id2 to db_insert(db, "users", {"name": "Jane", "email": "jane@example.com", "age": 30})
+say "Inserted user 2 (id: " + id2 + ") ✅"
+set id3 to db_insert(db, "users", {"name": "Bob", "email": "bob@example.com", "age": 35})
+say "Inserted user 3 (id: " + id3 + ") ✅"
+
+// Query all
+say ""
+say "=== All Users ==="
+set users to db_query(db, "SELECT * FROM users")
+for each user in users
+    say "  " + user["id"] + ". " + user["name"] + " (" + user["email"] + ") - age " + user["age"]
+done
+
+// Query with filter
+say ""
+say "=== Users older than 27 ==="
+set older to db_query(db, "SELECT * FROM users WHERE age > ?", [27])
+for each user in older
+    say "  " + user["name"] + " is " + user["age"]
+done
+
+// Query one
+say ""
+set john to db_query_one(db, "SELECT * FROM users WHERE name = ?", ["John"])
+say "Found: " + john["name"] + " - " + john["email"]
+
+// Update
+set updated to db_update(db, "users", {"age": 26}, "name = ?", ["John"])
+say "Updated " + updated + " row(s) ✅"
+
+// Verify update
+set john2 to db_query_one(db, "SELECT * FROM users WHERE name = ?", ["John"])
+say "John's new age: " + john2["age"]
+
+// Tables and schema
+say ""
+say "=== Database Info ==="
+set tables to db_tables(db)
+say "Tables: " + tables
+
+set schema to db_schema(db, "users")
+for each col in schema
+    say "  Column: " + col["name"] + " (" + col["type"] + ")"
+done
+
+// Delete
+set deleted to db_delete(db, "users", "name = ?", ["Bob"])
+say "Deleted " + deleted + " row(s) ✅"
+
+// Count remaining
+set remaining to db_query(db, "SELECT COUNT(*) as count FROM users")
+say "Remaining users: " + remaining
+
+// Close
+db_close(db)
+say ""
+say "Database tests passed! ✅"

@@ -1,0 +1,15 @@
+// hello.dl - Hello World in Dialect! 🗣️
+
+say "Hello, World! 🌍"
+say "Welcome to Dialect — the language that reads like English! 📖"
+
+// Variables
+set name to "John"
+say "My name is " + name + "! 🎉"
+
+the age is 25
+say name + " is " + age + " years old 🎂"
+
+// Fix a constant
+fix pi to 3.14159
+say "Pi is approximately " + pi

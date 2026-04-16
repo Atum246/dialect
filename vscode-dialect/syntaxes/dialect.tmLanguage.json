@@ -1,0 +1,96 @@
+{
+  "name": "Dialect",
+  "scopeName": "source.dialect",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.dialect",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.line.note.dialect",
+      "match": "\\bnote\\b.*$"
+    },
+    {
+      "name": "string.quoted.double.dialect",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.dialect",
+          "match": "\\\\."
+        },
+        {
+          "name": "variable.interpolation.dialect",
+          "match": "\\{[^}]+\\}"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.dialect",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape.dialect",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "constant.numeric.dialect",
+      "match": "\\b\\d+\\.?\\d*\\b"
+    },
+    {
+      "name": "constant.language.dialect",
+      "match": "\\b(true|false|yes|no|nothing|none|null|nil|PI|E|NEWLINE|TAB)\\b"
+    },
+    {
+      "name": "keyword.control.dialect",
+      "match": "\\b(if|then|otherwise|else|while|do|done|for|each|every|in|of|repeat|times|stop|skip|return|give\\s+back|check|be\\s+careful\\s+when|if\\s+something\\s+fails|throw|as)\\b"
+    },
+    {
+      "name": "keyword.declaration.dialect",
+      "match": "\\b(set|fix|the|to|a|an|is|defined|has|can|class|new|makes\\s+a\\s+new|inherits\\s+from|this|self|parent)\\b"
+    },
+    {
+      "name": "keyword.other.dialect",
+      "match": "\\b(say|show|ask|read|write|append|from|into|use|bring\\s+in|load|with|by|and|or|not|contains)\\b"
+    },
+    {
+      "name": "support.function.builtin.dialect",
+      "match": "\\b(length|upper|lower|trim|split|join|replace|find|starts_with|ends_with|to_number|to_text|format|add|remove|insert|sort|reverse|map|filter|first|last|flatten|unique|sum|count|range|enumerate|zip|keys|values|has_key|merge|abs|round|ceil|floor|sqrt|pow|max|min|clamp|random|sin|cos|tan|log|type_of|is_number|is_text|is_list|is_nothing|read_file|write_file|append_file|file_exists|list_files|is_directory|create_directory|delete_file|http_get|http_post|http_put|http_delete|json_parse|json_stringify|current_time|sleep|run_command|get_environment|system_info|print|input|crypto_|regex_|csv_|validate_|db_|web_|date_|slug|truncate|pad|word_count|char_count|reverse_text|shuffle_list|env_)\\b"
+    },
+    {
+      "name": "entity.name.function.dialect",
+      "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*(?=\\s*\\()"
+    },
+    {
+      "name": "variable.other.dialect",
+      "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
+    },
+    {
+      "name": "keyword.operator.dialect",
+      "match": "[+\\-*/%^=!<>]=?|==|!=|>=|<=|\\|\\||&&"
+    },
+    {
+      "name": "punctuation.definition.list.begin.dialect",
+      "match": "\\["
+    },
+    {
+      "name": "punctuation.definition.list.end.dialect",
+      "match": "\\]"
+    },
+    {
+      "name": "punctuation.definition.map.begin.dialect",
+      "match": "\\{"
+    },
+    {
+      "name": "punctuation.definition.map.end.dialect",
+      "match": "\\}"
+    },
+    {
+      "name": "punctuation.separator.dialect",
+      "match": "[,:;.]"
+    }
+  ]
+}

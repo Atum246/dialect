@@ -1,0 +1,223 @@
+{
+  "Say (Print)": {
+    "prefix": "say",
+    "body": "say \"${1:message}\"",
+    "description": "Print a message"
+  },
+  "Set Variable": {
+    "prefix": "set",
+    "body": "set ${1:name} to ${2:value}",
+    "description": "Declare a variable"
+  },
+  "Fix Constant": {
+    "prefix": "fix",
+    "body": "fix ${1:name} to ${2:value}",
+    "description": "Declare a constant"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition}, then",
+      "\t${2:// code}",
+      "done"
+    ],
+    "description": "If statement"
+  },
+  "If/Otherwise": {
+    "prefix": "ifelse",
+    "body": [
+      "if ${1:condition}, then",
+      "\t${2:// code}",
+      "otherwise",
+      "\t${3:// else code}",
+      "done"
+    ],
+    "description": "If/else statement"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition}",
+      "\t${2:// code}",
+      "done"
+    ],
+    "description": "While loop"
+  },
+  "For Each": {
+    "prefix": "foreach",
+    "body": [
+      "for each ${1:item} in ${2:list}",
+      "\t${3:// code}",
+      "done"
+    ],
+    "description": "For each loop"
+  },
+  "Repeat": {
+    "prefix": "repeat",
+    "body": [
+      "repeat ${1:5} times",
+      "\t${2:// code}",
+      "done"
+    ],
+    "description": "Repeat loop"
+  },
+  "Function": {
+    "prefix": "to",
+    "body": [
+      "to ${1:name}(${2:params}) do",
+      "\t${3:// code}",
+      "done"
+    ],
+    "description": "Define a function"
+  },
+  "Function with Return": {
+    "prefix": "tofunc",
+    "body": [
+      "to ${1:name}(${2:params}) do",
+      "\t${3:// code}",
+      "\tgive back ${4:result}",
+      "done"
+    ],
+    "description": "Define a function with return"
+  },
+  "Class": {
+    "prefix": "class",
+    "body": [
+      "a ${1:Name} is defined as:",
+      "\thas: ${2:properties}",
+      "",
+      "\tto init(${3:params}) do",
+      "\t\t${4:// constructor}",
+      "\tdone",
+      "",
+      "\tto ${5:method}() do",
+      "\t\t${6:// code}",
+      "\tdone",
+      "done"
+    ],
+    "description": "Define a class"
+  },
+  "Class with Inheritance": {
+    "prefix": "classinherit",
+    "body": [
+      "a ${1:Child} inherits from ${2:Parent}:",
+      "\thas: ${3:properties}",
+      "",
+      "\tto init(${4:params}) do",
+      "\t\t${5:// constructor}",
+      "\tdone",
+      "done"
+    ],
+    "description": "Define a class with inheritance"
+  },
+  "New Instance": {
+    "prefix": "new",
+    "body": "set ${1:var} to new ${2:Class}(${3:args})",
+    "description": "Create a new instance"
+  },
+  "Try/Catch": {
+    "prefix": "try",
+    "body": [
+      "be careful when:",
+      "\t${1:// risky code}",
+      "if something fails as ${2:error}:",
+      "\tsay ${3:error}",
+      "done"
+    ],
+    "description": "Try/catch error handling"
+  },
+  "Throw Error": {
+    "prefix": "throw",
+    "body": "throw \"${1:error message}\"",
+    "description": "Throw an error"
+  },
+  "Read File": {
+    "prefix": "readfile",
+    "body": "read from \"${1:file.txt}\" into ${2:content}",
+    "description": "Read a file"
+  },
+  "Write File": {
+    "prefix": "writefile",
+    "body": "write \"${1:data}\" to \"${2:file.txt}\"",
+    "description": "Write to a file"
+  },
+  "HTTP GET": {
+    "prefix": "httpget",
+    "body": "set ${1:response} to http_get(\"${2:url}\")",
+    "description": "HTTP GET request"
+  },
+  "HTTP POST": {
+    "prefix": "httppost",
+    "body": "set ${1:response} to http_post(\"${2:url}\", ${3:data})",
+    "description": "HTTP POST request"
+  },
+  "Database Connect": {
+    "prefix": "dbconnect",
+    "body": "set ${1:db} to db_connect(\"${2:database.db}\")",
+    "description": "Connect to SQLite database"
+  },
+  "Database Query": {
+    "prefix": "dbquery",
+    "body": "set ${1:results} to db_query(${2:db}, \"SELECT * FROM ${3:table}\")",
+    "description": "Query database"
+  },
+  "Database Insert": {
+    "prefix": "dbinsert",
+    "body": "set ${1:id} to db_insert(${2:db}, \"${3:table}\", {\"${4:column}\": ${5:value}})",
+    "description": "Insert into database"
+  },
+  "Web App": {
+    "prefix": "webapp",
+    "body": [
+      "set ${1:app} to web_app()",
+      "",
+      "to ${2:handler}(request) do",
+      "\tgive back web_json_response({\"message\": \"Hello!\"})",
+      "done",
+      "",
+      "web_get(${1:app}, \"/\", ${2:handler})",
+      "web_listen(${1:app}, 8080)"
+    ],
+    "description": "Create a web application"
+  },
+  "CSV Parse": {
+    "prefix": "csvparse",
+    "body": "set ${1:data} to csv_parse(\"${2:csv_text}\")",
+    "description": "Parse CSV text"
+  },
+  "Regex Match": {
+    "prefix": "regex",
+    "body": "regex_match(\"${1:pattern}\", \"${2:text}\")",
+    "description": "Regex match"
+  },
+  "Crypto SHA-256": {
+    "prefix": "sha256",
+    "body": "crypto_sha256(\"${1:text}\")",
+    "description": "SHA-256 hash"
+  },
+  "UUID": {
+    "prefix": "uuid",
+    "body": "set ${1:id} to crypto_uuid()",
+    "description": "Generate UUID"
+  },
+  "JSON Parse": {
+    "prefix": "jsonparse",
+    "body": "set ${1:data} to json_parse(\"${2:json_text}\")",
+    "description": "Parse JSON"
+  },
+  "Comment": {
+    "prefix": "//",
+    "body": "// ${1:comment}",
+    "description": "Comment"
+  },
+  "List": {
+    "prefix": "list",
+    "body": "[${1:items}]",
+    "description": "List literal"
+  },
+  "Map": {
+    "prefix": "map",
+    "body": "{\"${1:key}\": ${2:value}}",
+    "description": "Map literal"
+  }
+}

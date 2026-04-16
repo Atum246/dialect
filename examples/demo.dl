@@ -1,0 +1,266 @@
+// demo.dl - The Complete Dialect Demo 🗣️
+// Showcasing every feature of the Dialect programming language
+
+say "🗣️ ═══════════════════════════════════════════════════════"
+say "🗣️  Welcome to Dialect — The Language That Reads Like English"
+say "🗣️ ═══════════════════════════════════════════════════════"
+say ""
+
+// ═══ SECTION 1: Variables ═══
+say "📦 Section 1: Variables"
+say "─────────────────────────"
+
+set name to "Dialect"
+the version is "1.0.0"
+fix pi to 3.14159
+
+say "Language: " + name
+say "Version: " + version
+say "Pi: " + pi
+say ""
+
+// ═══ SECTION 2: Data Types ═══
+say "📊 Section 2: Data Types"
+say "─────────────────────────"
+
+set my_number to 42
+set my_text to "Hello World"
+set my_bool to true
+set my_nothing to nothing
+set my_list to [1, 2, 3, 4, 5]
+set my_map to {"key": "value", "count": 10}
+
+say "Number: " + my_number + " (type: " + type_of(my_number) + ")"
+say "Text: " + my_text + " (type: " + type_of(my_text) + ")"
+say "Boolean: " + my_bool + " (type: " + type_of(my_bool) + ")"
+say "Nothing: " + my_nothing + " (type: " + type_of(my_nothing) + ")"
+say "List: " + my_list + " (type: " + type_of(my_list) + ")"
+say "Map: " + my_map + " (type: " + type_of(my_map) + ")"
+say ""
+
+// ═══ SECTION 3: Arithmetic ═══
+say "🔢 Section 3: Arithmetic"
+say "─────────────────────────"
+
+set a to 10
+set b to 3
+
+say "a = " + a + ", b = " + b
+say "a + b = " + (a + b)
+say "a - b = " + (a - b)
+say "a * b = " + (a * b)
+say "a / b = " + (a / b)
+say "a % b = " + (a % b)
+say "a ^ b = " + (a ^ b)
+say ""
+
+// ═══ SECTION 4: Comparisons ═══
+say "⚖️  Section 4: Comparisons"
+say "─────────────────────────"
+
+set x to 5
+set y to 10
+
+say "x = " + x + ", y = " + y
+say "x == y: " + (x == y)
+say "x != y: " + (x != y)
+say "x > y: " + (x > y)
+say "x < y: " + (x < y)
+say "x >= y: " + (x >= y)
+say "x <= y: " + (x <= y)
+say ""
+
+// ═══ SECTION 5: Logic ═══
+say "🧠 Section 5: Logic"
+say "─────────────────────────"
+
+say "true and false: " + (true and false)
+say "true or false: " + (true or false)
+say "not true: " + (not true)
+say ""
+
+// ═══ SECTION 6: Control Flow ═══
+say "🔀 Section 6: Control Flow"
+say "─────────────────────────"
+
+set score to 85
+
+if score >= 90, then
+    say "Grade: A 🌟"
+otherwise if score >= 80
+    say "Grade: B 👍"
+otherwise if score >= 70
+    say "Grade: C 📝"
+otherwise
+    say "Grade: F ❌"
+done
+say ""
+
+// ═══ SECTION 7: Loops ═══
+say "🔄 Section 7: Loops"
+say "─────────────────────────"
+
+say "Counting:"
+set counter to 1
+while counter <= 5
+    say "  " + counter + " 📌"
+    set counter to counter + 1
+done
+say ""
+
+say "For each:"
+set colors to ["red", "green", "blue", "yellow"]
+for each color in colors
+    say "  Color: " + color + " 🎨"
+done
+say ""
+
+say "Repeat:"
+repeat 3 times
+    say "  Dialect is great! ✨"
+done
+say ""
+
+// ═══ SECTION 8: Functions ═══
+say "⚡ Section 8: Functions"
+say "─────────────────────────"
+
+to square(n) do
+    give back n * n
+done
+
+to factorial(n) do
+    if n <= 1, then
+        give back 1
+    done
+    give back n * factorial(n - 1)
+done
+
+say "square(7) = " + square(7)
+say "factorial(5) = " + factorial(5)
+say ""
+
+// ═══ SECTION 9: Lists ═══
+say "📋 Section 9: Lists"
+say "─────────────────────────"
+
+set numbers to [64, 34, 25, 12, 22, 11, 90]
+say "Original: " + numbers
+say "Sorted: " + sort_list(numbers)
+say "Length: " + length(numbers)
+say "First: " + first(numbers)
+say "Last: " + last(numbers)
+say "Sum: " + sum_list(numbers)
+say ""
+
+say "Adding 100:"
+add(numbers, 100)
+say "After add: " + numbers
+say ""
+
+// ═══ SECTION 10: Maps ═══
+say "🗺️  Section 10: Maps"
+say "─────────────────────────"
+
+set user to {"name": "John", "age": 25, "role": "Developer"}
+say "User: " + user
+say "Name: " + user["name"]
+say "Keys: " + keys(user)
+say "Has 'age': " + has_key(user, "age")
+say ""
+
+// ═══ SECTION 11: Text Processing ═══
+say "📝 Section 11: Text Processing"
+say "─────────────────────────"
+
+set message to "Hello, Dialect World!"
+say "Original: " + message
+say "Upper: " + upper(message)
+say "Lower: " + lower(message)
+say "Length: " + length(message)
+say "Contains 'Dialect': " + contains_text(message, "Dialect")
+say "Split: " + split(message, ", ")
+say ""
+
+// ═══ SECTION 12: Math ═══
+say "🧮 Section 12: Math"
+say "─────────────────────────"
+
+say "PI: " + PI
+say "E: " + E
+say "abs(-42): " + absolute(-42)
+say "sqrt(144): " + sqrt_number(144)
+say "max(10,20): " + max_number(10, 20)
+say "min(10,20): " + min_number(10, 20)
+say "round(3.7): " + round_number(3.7)
+say "ceil(3.2): " + ceiling(3.2)
+say "floor(3.8): " + floor_number(3.8)
+say "random(1,100): " + random_number(1, 100)
+say ""
+
+// ═══ SECTION 13: OOP ═══
+say "🏗️  Section 13: OOP"
+say "─────────────────────────"
+
+a Calculator is defined as:
+    has: result
+
+    to init() do
+        set this.result to 0
+    done
+
+    to add(n) do
+        set this.result to this.result + n
+        give back this
+    done
+
+    to multiply(n) do
+        set this.result to this.result * n
+        give back this
+    done
+
+    to get_result() do
+        give back this.result
+    done
+
+    to clear() do
+        set this.result to 0
+    done
+done
+
+set calc to new Calculator()
+calc.add(10).add(5).multiply(2)
+say "Calculator: (10 + 5) * 2 = " + calc.get_result()
+say ""
+
+// ═══ SECTION 14: Error Handling ═══
+say "🛡️  Section 14: Error Handling"
+say "─────────────────────────"
+
+be careful when:
+    say "Trying risky operation..."
+    throw "Something went wrong!"
+if something fails as err:
+    say "Caught error: " + err
+done
+say "Continued after error ✅"
+say ""
+
+// ═══ SECTION 15: JSON ═══
+say "📄 Section 15: JSON"
+say "─────────────────────────"
+
+set json_text to '{"name": "Dialect", "version": 1.0, "awesome": true}'
+set parsed to json_parse(json_text)
+say "Parsed: " + parsed
+say "Name: " + parsed["name"]
+say ""
+
+set data to {"language": "Dialect", "features": ["OOP", "Functions", "Lists"]}
+say "JSON: " + json_stringify(data)
+say ""
+
+// ═══ FINALE ═══
+say "🗣️ ═══════════════════════════════════════════════════════"
+say "🗣️  Dialect — Code that reads like English! 🎉"
+say "🗣️ ═══════════════════════════════════════════════════════"
